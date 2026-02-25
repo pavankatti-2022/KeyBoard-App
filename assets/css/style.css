@@ -1,0 +1,133 @@
+
+#keyboard-container {
+  position: relative;
+  padding-top: 50px;
+  padding-inline: 20px;
+  padding-bottom: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  /* padding: 20px; */
+  display: flex;
+  gap: 20px;
+  background-color: #425e73;
+  
+}
+
+#keyboard-container [data-keyset] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#keyboard-container [data-keyset] .row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+#keyboard-container [data-keyset] .row .key,
+.right-set .key {
+  min-width: 50px;
+  min-height: 50px;
+  font-size: 1.4em;
+  /* border: 1px solid #dedede; */
+  background-color: #537e91;
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5),
+             -1px -1px 3px rgba(255 , 255, 255, 0.5);
+  display: flex;align-items: center; justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease,
+              padding 0.3s ease;
+}
+
+#keyboard-container .row .key:active,
+.right-set .key:active {
+  box-shadow: 1px 1px 5px rgba(255, 255, 255, 0.5),
+  -1px -1px 3px rgba(0, 0, 0, 0.5);
+  padding-bottom: 1px;
+  padding-right: 1px;
+  
+}
+
+
+/* elements withis class take available width of the parent */
+#keyboard-container .row .wide {
+  flex: 1;
+  width: auto;
+}
+
+
+/* Style for windows key */
+img[alt="windows"] {
+  max-width: 28px;
+}
+
+
+.right-set {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr); /* define rows */
+  gap: 8px;
+}
+
+
+.plus {
+  grid-row: span 2;
+}
+
+.equals{
+  grid-row: span 2;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+
+
+
+/* Display */
+
+#display {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  max-width: 500px;
+  max-height: 220px;
+  background-color: #555;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  opacity: 0;
+  overflow: hidden;
+  transition: top 0.3s ease;
+  display: none;
+}
+
+#display.active {
+  display: block;
+  opacity: 1;
+}
+
+#display .top-bar {
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding-block: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+#display .screen {
+  padding: 10px;
+  letter-spacing: 1px;
+  color: #fff;
+  min-height: 100px;
+}
+
+
+.copyright {
+  text-align: end;
+}
